@@ -18,7 +18,7 @@ require('catppuccin').setup({
         },
     },
 
-    transparent_background = false,
+    transparent_background = true,
 
     integrations = {
         treesitter = true,
