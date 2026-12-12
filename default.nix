@@ -39,6 +39,7 @@ let
       todo-comments-nvim
       diffview-plus-nvim
       claudecode-nvim
+      vim-wakatime
 
       # configure treesitter
       nvim-treesitter-context
@@ -54,7 +55,10 @@ pkgs.wrapNeovimUnstable neovim-unwrapped {
   # lua code to put into the generated init.lua file
   luaRcContent = 
     # global configurations
-    ''vim.g.vue_ts_plugin_path = "${pkgs.vue-language-server}/lib/language-tools/packages/language-server"''
+    ''
+      vim.g.vue_ts_plugin_path = "${pkgs.vue-language-server}/lib/language-tools/packages/language-server"
+      vim.g.wakatime_CLIPath = "${pkgs.wakatime-cli}/bin/wakatime-cli"
+    ''
     # our init.lua
     + lib.fileContents ./config/init.lua;
 
