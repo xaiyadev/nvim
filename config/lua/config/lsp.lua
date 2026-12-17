@@ -83,6 +83,7 @@ local servers = {
         }
     },
     pyright = {},
+    rust_analyzer = {},
     -- stylelint_lsp = {},
     ts_ls = {
         filetypes = {

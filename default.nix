@@ -13,6 +13,7 @@ let
     vue-language-server
     yaml-language-server
     nil
+    rust-analyzer 
 
     gopls
     go # TODO needed?
@@ -66,6 +67,8 @@ pkgs.wrapNeovimUnstable neovim-unwrapped {
   wrapperArgs = [
     "--prefix" "PATH" ":" (lib.makeBinPath extraPackages)
     "--set" "NVIM_PROFILE" profile
+    # get the rust src for the rust-analyer 
+    "--set-default" "RUST_SRC_PATH" "${pkgs.rustPlatform.rustLibSrc}"
   ];
 
   plugins = [
